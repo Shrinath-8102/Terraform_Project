@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shraddha Mart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.12/dist/amazon-cognito-identity.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #fffaf0;
+        color: #1f2937;
+      }
+      h1,
+      h2,
+      .logo {
+        font-family: "Fraunces", serif;
+      }
+      .offer {
+        background: #f59e0b;
+        color: #451a03;
+        text-align: center;
+        padding: 9px;
+        font-weight: 800;
+        font-size: 14px;
+      }
+      header {
+        background: #14532d;
+        color: #fff;
+        padding: 15px 5%;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      }
+      .logo {
+        font-size: 25px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .logo span {
+        color: #fbbf24;
+      }
+      #search {
+        flex: 1;
+        max-width: 440px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 30px;
+        font-size: 15px;
+        outline: none;
+      }
+      .header-btns {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .cart-btn {
+        background: #f59e0b;
+        color: #fff;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 30px;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .login-btn {
+        background: #fff;
+        color: #14532d;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 30px;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #cartCount {
+        background: #fff;
+        color: #b45309;
+        padding: 2px 8px;
+        border-radius: 20px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 36px;
+        align-items: center;
+        padding: 64px 6%;
+        background: linear-gradient(120deg, #14532d, #16a34a 55%, #f59e0b);
+        color: #fff;
+      }
+      .tag {
+        background: rgba(255, 255, 255, 0.18);
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 30px;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+      .hero h1 {
+        font-size: 52px;
+        line-height: 1.08;
+        font-weight: 900;
+      }
+      .hero h1 span {
+        color: #fde68a;
+      }
+      .sub {
+        margin: 18px 0 28px;
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 560px;
+      }
+      .hero-btn {
+        background: #fff;
+        color: #14532d;
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-weight: 800;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .stats {
+        display: flex;
+        gap: 34px;
+        margin-top: 36px;
+      }
+      .stats b {
+        font-size: 24px;
+        color: #fde68a;
+      }
+      .stats p {
+        font-size: 13px;
+      }
+      .hero-card {
+        background: #fff;
+        color: #14532d;
+        text-align: center;
+        padding: 38px 24px;
+        border-radius: 28px;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-12px) rotate(1deg);
+        }
+      }
+      .big {
+        font-size: 96px;
+      }
+      .hero-card p {
+        margin-top: 12px;
+        font-size: 18px;
+      }
+      .off {
+        color: #dc2626;
+        font-weight: 800;
+        font-size: 24px !important;
+      }
+      .categories {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 30px 5% 6px;
+      }
+      .categories button {
+        background: #fff;
+        border: 2px solid #bbf7d0;
+        padding: 11px 20px;
+        border-radius: 30px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .categories button:hover {
+        background: #14532d;
+        color: #fff;
+      }
+      .products {
+        padding: 34px 6% 60px;
+      }
+      .products h2 {
+        text-align: center;
+        font-size: 34px;
+        color: #14532d;
+        margin-bottom: 30px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        gap: 22px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        transition: 0.25s;
+        position: relative;
+        padding-bottom: 20px;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+      }
+      .pic {
+        font-size: 72px;
+        padding: 30px 0 20px;
+      }
+      .badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: #dc2626;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .rating {
+        color: #f59e0b;
+        margin: 6px 0;
+      }
+      .old {
+        text-decoration: line-through;
+        color: #9ca3af;
+      }
+      .price {
+        color: #15803d;
+        font-size: 22px;
+        font-weight: 800;
+        margin: 8px 0 15px;
+      }
+      .card button {
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 25px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .card button:hover {
+        background: #f59e0b;
+      }
+      #empty {
+        display: none;
+        text-align: center;
+        font-size: 18px;
+        padding: 30px;
+      }
+      .why {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+        padding: 0 6% 60px;
+      }
+      .why div {
+        background: #dcfce7;
+        text-align: center;
+        padding: 28px 16px;
+        border-radius: 20px;
+        font-size: 38px;
+      }
+      .why h3 {
+        font-size: 18px;
+        color: #14532d;
+        margin: 10px 0 6px;
+      }
+      .why p {
+        font-size: 14px;
+      }
+      footer {
+        background: #052e16;
+        color: #fff;
+        text-align: center;
+        padding: 36px 20px;
+      }
+      footer p {
+        margin-top: 9px;
+        opacity: 0.85;
+      }
+      #toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translate(-50%, 90px);
+        background: #14532d;
+        color: #fff;
+        padding: 14px 24px;
+        border-radius: 30px;
+        font-weight: 800;
+        transition: 0.35s;
+        z-index: 60;
+      }
+      #toast.show {
+        transform: translate(-50%, 0);
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        z-index: 30;
+      }
+      #overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #cartDrawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: min(400px, 92vw);
+        background: #fff;
+        z-index: 31;
+        padding: 22px;
+        overflow-y: auto;
+        transform: translateX(105%);
+        transition: 0.35s;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+      }
+      #cartDrawer.show {
+        transform: translateX(0);
+      }
+      .cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .cart-head h2 {
+        color: #14532d;
+      }
+      .cart-head button {
+        background: #fee2e2;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .cart-item {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: #fffaf0;
+        padding: 13px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+      }
+      .cart-item .e {
+        font-size: 34px;
+      }
+      .cart-item h4 {
+        font-size: 15px;
+      }
+      .cart-item p {
+        color: #15803d;
+        font-weight: 800;
+        margin-top: 3px;
+      }
+      .qty {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty button {
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 50%;
+        background: #14532d;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .empty-cart {
+        text-align: center;
+        padding: 44px 10px;
+        color: #6b7280;
+      }
+      #cartFoot {
+        border-top: 2px dashed #d1d5db;
+        padding-top: 16px;
+        margin-top: 8px;
+      }
+      #cartFoot p {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 9px;
+      }
+      #cartFoot .grand {
+        font-size: 20px;
+        color: #14532d;
+      }
+      #cartFoot input {
+        width: 100%;
+        padding: 12px 14px;
+        margin-top: 10px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 12px;
+        font-family: inherit;
+        outline: none;
+      }
+      #orderBtn {
+        width: 100%;
+        margin-top: 16px;
+        background: #f59e0b;
+        color: #fff;
+        border: none;
+        padding: 15px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      #authModal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 16px;
+      }
+      #authModal.show {
+        display: flex;
+      }
+      .auth-box {
+        background: #fff;
+        width: min(400px, 100%);
+        border-radius: 24px;
+        padding: 28px;
+        position: relative;
+      }
+      .auth-box h2 {
+        color: #14532d;
+        margin-bottom: 6px;
+      }
+      .auth-box p {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 16px;
+      }
+      .auth-box input {
+        width: 100%;
+        padding: 13px 14px;
+        margin-bottom: 12px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 12px;
+        font-family: inherit;
+        outline: none;
+      }
+      .auth-main {
+        width: 100%;
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .auth-switch {
+        width: 100%;
+        background: none;
+        border: none;
+        margin-top: 14px;
+        color: #14532d;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .auth-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: #fee2e2;
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      #authMsg {
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 12px;
+        min-height: 20px;
+      }
+      @media (max-width: 760px) {
+        #search {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 44px 6%;
+        }
+        .hero h1 {
+          font-size: 36px;
+        }
+        .logo {
+          font-size: 19px;
+        }
+        .login-btn,
+        .cart-btn {
+          padding: 9px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offer">
+      🎉 Free Home Delivery on orders above ₹499 • Fresh stock every morning
+    </div>
+    <header>
+      <div class="logo">🛒 Shraddha <span>Mart</span></div>
+      <input
+        id="search"
+        type="text"
+        placeholder="🔍 Search rice, flour, lentils..."
+      />
+      <div class="header-btns">
+        <button class="login-btn" id="loginBtn" onclick="loginBtnClick()">
+          👤 Login
+        </button>
+        <button class="cart-btn" onclick="toggleCart(true)">
+          🛍️ Cart <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="tag">⭐ Trusted by 500+ families</p>
+        <h1>Your home groceries,<br /><span>now just one click away.</span></h1>
+        <p class="sub">
+          Fresh flour, rice, lentils, spices and all your daily essentials.
+          Clean packing, correct weight, delivered to your home.
+        </p>
+        <a href="#products" class="hero-btn">Shop Now ↓</a>
+        <div class="stats">
+          <div>
+            <b>500+</b>
+            <p>Happy Families</p>
+          </div>
+          <div>
+            <b>200+</b>
+            <p>Products</p>
+          </div>
+          <div>
+            <b>30 min</b>
+            <p>Delivery</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="big">🧺</div>
+        <h3>Today's Fresh Basket</h3>
+        <p>🥦 Vegetables &nbsp; 🍎 Fruits &nbsp; 🥛 Milk</p>
+        <p class="off">Up to 20% OFF</p>
+      </div>
+    </section>
+    <section class="categories">
+      <button onclick="filterCat('all')">🛒 All</button>
+      <button onclick="filterCat('grains')">🌾 Grains</button>
+      <button onclick="filterCat('dal')">🫘 Lentils</button>
+      <button onclick="filterCat('daily')">🧴 Daily Needs</button>
+      <button onclick="filterCat('masala')">🌶️ Spices</button>
+    </section>
+    <section id="products" class="products">
+      <h2>🔥 Best Selling Products</h2>
+      <div class="grid" id="grid"></div>
+      <p id="empty">Nothing found 😅 Try another name.</p>
+    </section>
+    <section class="why">
+      <div>
+        🚚
+        <h3>Fast Delivery</h3>
+        <p>At your home in 30 minutes</p>
+      </div>
+      <div>
+        ⚖️
+        <h3>Correct Weight</h3>
+        <p>You get exactly what you ordered</p>
+      </div>
+      <div>
+        💰
+        <h3>Great Prices</h3>
+        <p>Daily offers and discounts</p>
+      </div>
+      <div>
+        📞
+        <h3>Phone Orders</h3>
+        <p>Just call and your order is ready</p>
+      </div>
+    </section>
+    <footer>
+      <h3>🛒 Shraddha Mart</h3>
+      <p>Open Daily: 8 AM - 10 PM • Home Delivery Available</p>
+    </footer>
+    <div id="overlay" onclick="toggleCart(false)"></div>
+    <aside id="cartDrawer">
+      <div class="cart-head">
+        <h2>🛍️ Your Cart</h2>
+        <button onclick="toggleCart(false)">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartFoot">
+        <p>Subtotal <b id="subTotal">₹0</b></p>
+        <p>Delivery <b id="delivery">₹0</b></p>
+        <p class="grand">Total <b id="grandTotal">₹0</b></p>
+        <input id="custName" placeholder="Your name" />
+        <input id="custPhone" placeholder="Mobile number" />
+        <input id="custAddress" placeholder="Address" />
+        <button id="orderBtn" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </aside>
+    <div id="authModal">
+      <div class="auth-box">
+        <button class="auth-close" onclick="closeAuth()">✕</button>
+        <h2 id="authTitle">Login</h2>
+        <p id="authSub">Login to place an order</p>
+        <input id="authName" placeholder="Your name" style="display: none" />
+        <input id="authEmail" type="email" placeholder="Email" />
+        <input id="authPassword" type="password" placeholder="Password" />
+        <input
+          id="authOtp"
+          placeholder="OTP sent to your email"
+          style="display: none"
+        />
+        <button class="auth-main" id="authMainBtn" onclick="authSubmit()">
+          Login
+        </button>
+        <button class="auth-switch" id="authSwitchBtn" onclick="switchAuth()">
+          No account? Sign up
+        </button>
+        <div id="authMsg"></div>
+      </div>
+    </div>
+    <div id="toast">✅ Added to cart!</div>
+    <script>
+      const COGNITO_USER_POOL_ID = "us-east-1_js5r0SrsU";
+      const COGNITO_CLIENT_ID = "4bql144ad49t8acj07gg0rm431";
+      const ORDER_API_URL = "";
+      const products = [
+        {
+          name: "Rice 5kg",
+          price: 350,
+          old: 420,
+          emoji: "🍚",
+          cat: "grains",
+          bg: "#fef3c7",
+        },
+        {
+          name: "Flour 10kg",
+          price: 450,
+          old: 520,
+          emoji: "🌾",
+          cat: "grains",
+          bg: "#ffedd5",
+        },
+        {
+          name: "Toor Dal 1kg",
+          price: 160,
+          old: 190,
+          emoji: "🫘",
+          cat: "dal",
+          bg: "#fef9c3",
+        },
+        {
+          name: "Moong Dal 1kg",
+          price: 145,
+          old: 170,
+          emoji: "🟢",
+          cat: "dal",
+          bg: "#dcfce7",
+        },
+        {
+          name: "Sugar 1kg",
+          price: 45,
+          old: 55,
+          emoji: "🍬",
+          cat: "daily",
+          bg: "#fce7f3",
+        },
+        {
+          name: "Oil 1L",
+          price: 140,
+          old: 165,
+          emoji: "🫒",
+          cat: "daily",
+          bg: "#ecfccb",
+        },
+        {
+          name: "Tea 500g",
+          price: 250,
+          old: 299,
+          emoji: "🍵",
+          cat: "daily",
+          bg: "#dbeafe",
+        },
+        {
+          name: "Turmeric 200g",
+          price: 60,
+          old: 80,
+          emoji: "🌶️",
+          cat: "masala",
+          bg: "#fee2e2",
+        },
+      ];
+      let currentCat = "all";
+      let cart = JSON.parse(localStorage.getItem("shraddhaCart") || "{}");
+      const grid = document.getElementById("grid");
+      function show() {
+        const q = document.getElementById("search").value.toLowerCase();
+        const list = products.filter(
+          (p) =>
+            (currentCat === "all" || p.cat === currentCat) &&
+            p.name.toLowerCase().includes(q),
+        );
+        grid.innerHTML = list
+          .map(
+            (p) =>
+              `<div class="card"><span class="badge">${Math.round((1 - p.price / p.old) * 100)}% OFF</span><div class="pic" style="background:${p.bg}">${p.emoji}</div><h3>${p.name}</h3><p class="rating">★★★★★</p><p><span class="old">₹${p.old}</span></p><p class="price">₹${p.price}</p><button onclick="addCart('${p.name}')">Add to Cart</button></div>`,
+          )
+          .join("");
+        document.getElementById("empty").style.display = list.length
+          ? "none"
+          : "block";
+      }
+      function filterCat(cat) {
+        currentCat = cat;
+        show();
+      }
+      function saveCart() {
+        localStorage.setItem("shraddhaCart", JSON.stringify(cart));
+      }
+      function addCart(name) {
+        cart[name] = (cart[name] || 0) + 1;
+        saveCart();
+        renderCart();
+        const t = document.getElementById("toast");
+        t.textContent = "✅ " + name + " added to cart!";
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1600);
+      }
+      function changeQty(name, d) {
+        cart[name] += d;
+        if (cart[name] <= 0) delete cart[name];
+        saveCart();
+        renderCart();
+      }
+      function renderCart() {
+        const names = Object.keys(cart);
+        document.getElementById("cartCount").textContent = names.reduce(
+          (s, n) => s + cart[n],
+          0,
+        );
+        document.getElementById("cartItems").innerHTML = names.length
+          ? names
+              .map((name) => {
+                const p = products.find((x) => x.name === name);
+                return `<div class="cart-item"><div class="e">${p.emoji}</div><div><h4>${p.name}</h4><p>₹${p.price * cart[name]}</p></div><div class="qty"><button onclick="changeQty('${name}',-1)">−</button><b>${cart[name]}</b><button onclick="changeQty('${name}',1)">+</button></div></div>`;
+              })
+              .join("")
+          : `<div class="empty-cart">🧺<br><br>Your cart is empty<br>Add something</div>`;
+        const sub = names.reduce(
+          (s, n) => s + products.find((x) => x.name === n).price * cart[n],
+          0,
+        );
+        const del = sub === 0 || sub >= 499 ? 0 : 30;
+        document.getElementById("subTotal").textContent = "₹" + sub;
+        document.getElementById("delivery").textContent =
+          del === 0 ? "FREE" : "₹" + del;
+        document.getElementById("grandTotal").textContent = "₹" + (sub + del);
+      }
+      function toggleCart(open) {
+        document.getElementById("cartDrawer").classList.toggle("show", open);
+        document.getElementById("overlay").classList.toggle("show", open);
+      }
+      let authMode = "login";
+      let currentUserEmail = localStorage.getItem("shraddhaUser") || "";
+      function getPool() {
+        return new AmazonCognitoIdentity.CognitoUserPool({
+          UserPoolId: COGNITO_USER_POOL_ID,
+          ClientId: COGNITO_CLIENT_ID,
+        });
+      }
+      function updateLoginBtn() {
+        document.getElementById("loginBtn").textContent = currentUserEmail
+          ? "👤 " + currentUserEmail.split("@")[0] + " • Logout"
+          : "👤 Login";
+      }
+      function loginBtnClick() {
+        if (currentUserEmail) {
+          const pool = getPool();
+          if (pool.getCurrentUser()) pool.getCurrentUser().signOut();
+          currentUserEmail = "";
+          localStorage.removeItem("shraddhaUser");
+          updateLoginBtn();
+          alert("Logged out");
+        } else openAuth();
+      }
+      function openAuth() {
+        document.getElementById("authModal").classList.add("show");
+      }
+      function closeAuth() {
+        document.getElementById("authModal").classList.remove("show");
+      }
+      function authMsg(text, color) {
+        const m = document.getElementById("authMsg");
+        m.textContent = text;
+        m.style.color = color || "#dc2626";
+      }
+      function switchAuth() {
+        authMode = authMode === "login" ? "signup" : "login";
+        document.getElementById("authTitle").textContent =
+          authMode === "login" ? "Login" : "Sign Up";
+        document.getElementById("authSub").textContent =
+          authMode === "login"
+            ? "Login to place an order"
+            : "Create an account, an OTP will be sent to your email";
+        document.getElementById("authName").style.display =
+          authMode === "signup" ? "block" : "none";
+        document.getElementById("authOtp").style.display = "none";
+        document.getElementById("authMainBtn").textContent =
+          authMode === "login" ? "Login" : "Sign Up";
+        document.getElementById("authSwitchBtn").textContent =
+          authMode === "login"
+            ? "No account? Sign up"
+            : "Already have an account? Login";
+        authMsg("");
+      }
+      function authSubmit() {
+        const pool = getPool();
+        const email = document.getElementById("authEmail").value.trim();
+        const password = document.getElementById("authPassword").value;
+        const otp = document.getElementById("authOtp").value.trim();
+        if (!email || !password) {
+          authMsg("Enter your email and password");
+          return;
+        }
+        if (authMode === "otp") {
+          const user = new AmazonCognitoIdentity.CognitoUser({
+            Username: email,
+            Pool: pool,
+          });
+          user.confirmRegistration(otp, true, (err) => {
+            if (err) {
+              authMsg(err.message);
+              return;
+            }
+            authMode = "signup";
+            switchAuth();
+            authMsg("✅ Email verified! Now login", "#15803d");
+          });
+          return;
+        }
+        if (authMode === "signup") {
+          const name = document.getElementById("authName").value.trim();
+          const attrs = [
+            new AmazonCognitoIdentity.CognitoUserAttribute({
+              Name: "email",
+              Value: email,
+            }),
+          ];
+          if (name)
+            attrs.push(
+              new AmazonCognitoIdentity.CognitoUserAttribute({
+                Name: "name",
+                Value: name,
+              }),
+            );
+          pool.signUp(email, password, attrs, null, (err) => {
+            if (err) {
+              authMsg(err.message);
+              return;
+            }
+            authMode = "otp";
+            document.getElementById("authTitle").textContent = "Enter OTP";
+            document.getElementById("authSub").textContent =
+              "An OTP has been sent to your email";
+            document.getElementById("authOtp").style.display = "block";
+            document.getElementById("authMainBtn").textContent = "Verify";
+            authMsg("📩 OTP sent, check your email", "#15803d");
+          });
+          return;
+        }
+        const user = new AmazonCognitoIdentity.CognitoUser({
+          Username: email,
+          Pool: pool,
+        });
+        const details = new AmazonCognitoIdentity.AuthenticationDetails({
+          Username: email,
+          Password: password,
+        });
+        user.authenticateUser(details, {
+          onSuccess: () => {
+            currentUserEmail = email;
+            localStorage.setItem("shraddhaUser", email);
+            updateLoginBtn();
+            closeAuth();
+            alert("✅ Logged in as " + email);
+          },
+          onFailure: (err) => {
+            if (err.code === "UserNotConfirmedException") {
+              authMode = "otp";
+              document.getElementById("authOtp").style.display = "block";
+              document.getElementById("authMainBtn").textContent = "Verify";
+              user.resendConfirmationCode(() =>
+                authMsg("📩 OTP sent again", "#15803d"),
+              );
+            } else authMsg(err.message);
+          },
+        });
+      }
+      async function placeOrder() {
+        if (!Object.keys(cart).length) {
+          alert("Your cart is empty");
+          return;
+        }
+        if (!currentUserEmail) {
+          toggleCart(false);
+          openAuth();
+          alert("Please login first to place an order");
+          return;
+        }
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const address = document.getElementById("custAddress").value.trim();
+        if (!name || phone.length < 10 || !address) {
+          alert("Enter your name, a valid mobile number and address");
+          return;
+        }
+        const order = {
+          name,
+          phone,
+          address,
+          email: currentUserEmail,
+          items: cart,
+          total: document.getElementById("grandTotal").textContent,
+        };
+        if (ORDER_API_URL) {
+          try {
+            const res = await fetch(ORDER_API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(order),
+            });
+            if (!res.ok) throw new Error();
+          } catch (e) {
+            alert("Something went wrong with your order, please try again");
+            return;
+          }
+        }
+        alert(
+          "🎉 Order placed, " +
+            name +
+            "!\nTotal: " +
+            order.total +
+            "\nA confirmation email will be sent to " +
+            currentUserEmail +
+            ".",
+        );
+        cart = {};
+        saveCart();
+        renderCart();
+        toggleCart(false);
+      }
+      document.getElementById("search").addEventListener("input", show);
+      show();
+      renderCart();
+      updateLoginBtn();
+    </script>
+  </body>
+</html>

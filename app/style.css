@@ -1,0 +1,86 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+html { scroll-behavior:smooth; }
+body { background:#fffaf0; color:#1f2937; }
+
+.offer { background:#f59e0b; color:#451a03; text-align:center; padding:9px; font-weight:bold; font-size:14px; }
+
+header {
+  background:rgba(20,83,45,.97); color:white; padding:15px 5%;
+  display:flex; gap:18px; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:10; box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.logo { font-size:25px; font-weight:800; white-space:nowrap; }
+.logo span { color:#fbbf24; }
+#search { flex:1; max-width:460px; padding:12px 18px; border:none; border-radius:30px; font-size:15px; outline:none; }
+.cart-btn { background:#f59e0b; color:white; border:none; padding:11px 18px; border-radius:30px; font-weight:bold; cursor:pointer; white-space:nowrap; }
+#cartCount { background:white; color:#b45309; padding:2px 8px; border-radius:20px; }
+
+.hero {
+  display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:center;
+  padding:64px 6%; background:linear-gradient(120deg,#14532d,#16a34a 55%,#f59e0b);
+  color:white; overflow:hidden;
+}
+.tag { background:rgba(255,255,255,.18); display:inline-block; padding:7px 14px; border-radius:30px; margin-bottom:18px; }
+.hero h1 { font-size:52px; line-height:1.08; }
+.hero h1 span { color:#fde68a; }
+.sub { margin:18px 0 28px; font-size:18px; line-height:1.6; max-width:560px; }
+.hero-btn { background:white; color:#14532d; padding:14px 28px; border-radius:30px; font-weight:800; text-decoration:none; display:inline-block; transition:.25s; }
+.hero-btn:hover { transform:translateY(-3px); }
+.stats { display:flex; gap:34px; margin-top:36px; }
+.stats b { font-size:24px; color:#fde68a; }
+.stats p { font-size:13px; opacity:.9; }
+
+.hero-card {
+  background:white; color:#14532d; text-align:center; padding:38px 24px;
+  border-radius:28px; box-shadow:0 24px 50px rgba(0,0,0,.28);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float { 50% { transform:translateY(-12px) rotate(1deg); } }
+.big { font-size:96px; }
+.hero-card p { margin-top:12px; font-size:18px; }
+.off { color:#dc2626; font-weight:800; font-size:24px !important; }
+
+.categories { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:30px 5% 6px; }
+.categories button {
+  background:white; border:2px solid #bbf7d0; padding:11px 20px; border-radius:30px;
+  font-weight:bold; cursor:pointer; transition:.2s;
+}
+.categories button:hover { background:#14532d; color:white; transform:translateY(-2px); }
+
+.products { padding:34px 6% 60px; }
+.products h2 { text-align:center; font-size:34px; color:#14532d; margin-bottom:30px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:22px; }
+.card {
+  background:white; border-radius:22px; overflow:hidden; text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.08); transition:.25s; position:relative; padding-bottom:20px;
+}
+.card:hover { transform:translateY(-8px); box-shadow:0 18px 36px rgba(0,0,0,.16); }
+.pic { font-size:72px; padding:30px 0 20px; }
+.badge { position:absolute; top:14px; left:14px; background:#dc2626; color:white; padding:5px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
+.rating { color:#f59e0b; margin:6px 0; }
+.old { text-decoration:line-through; color:#9ca3af; }
+.price { color:#15803d; font-size:22px; font-weight:800; margin:8px 0 15px; }
+.card button { background:#16a34a; color:white; border:none; padding:11px 22px; border-radius:25px; font-weight:bold; cursor:pointer; transition:.2s; }
+.card button:hover { background:#f59e0b; }
+#empty { display:none; text-align:center; font-size:18px; padding:30px; }
+
+.why { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; padding:0 6% 60px; }
+.why div { background:#dcfce7; text-align:center; padding:28px 16px; border-radius:20px; font-size:38px; }
+.why h3 { font-size:18px; color:#14532d; margin:10px 0 6px; }
+.why p { font-size:14px; }
+
+footer { background:#052e16; color:white; text-align:center; padding:36px 20px; }
+footer p { margin-top:9px; opacity:.85; }
+
+#toast {
+  position:fixed; bottom:26px; left:50%; transform:translate(-50%,90px);
+  background:#14532d; color:white; padding:14px 24px; border-radius:30px;
+  font-weight:bold; transition:.35s; z-index:20; box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+#toast.show { transform:translate(-50%,0); }
+
+@media (max-width:760px) {
+  #search { display:none; }
+  .hero { grid-template-columns:1fr; padding:44px 6%; }
+  .hero h1 { font-size:36px; }
+}
