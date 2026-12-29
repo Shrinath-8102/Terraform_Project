@@ -1,0 +1,44 @@
+# Shraddha Mart
+
+A grocery store website deployed on AWS using Terraform, with user login powered by Amazon Cognito and automated deployment using GitHub Actions.
+
+**Live Demo:** http://shraddha-mart-website-98765.s3-website-us-east-1.amazonaws.com
+
+## Features
+
+- Static website hosted on Amazon S3
+- User sign-up and login with Amazon Cognito
+- Infrastructure created and managed with Terraform
+- Automatic deployment on every push to GitHub using GitHub Actions
+
+## Tech Stack
+
+- **Cloud:** AWS (S3, Cognito, IAM)
+- **Infrastructure as Code:** Terraform
+- **CI/CD:** GitHub Actions
+- **Frontend:** HTML, CSS, JavaScript
+
+## How Deployment Works
+
+1. Code is pushed to the `master` branch on GitHub
+2. GitHub Actions workflow gets triggered
+3. AWS credentials are loaded securely from GitHub Secrets
+4. The updated `index.html` is uploaded to the S3 bucket
+5. The live website is updated automatically
+
+## Project Structure
+
+```
+app/        Website code (index.html)
+terraform/  Terraform files for AWS infrastructure
+.github/    GitHub Actions workflow for auto deployment
+```
+
+## Infrastructure Setup
+
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+```
