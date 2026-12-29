@@ -29,9 +29,10 @@ A grocery store website deployed on AWS using Terraform, with user login powered
 ## Project Structure
 
 ```
-app/        Website code (index.html)
-terraform/  Terraform files for AWS infrastructure
-.github/    GitHub Actions workflow for auto deployment
+app/          Website code (index.html)
+terraform/    Terraform files for AWS infrastructure
+.github/      GitHub Actions workflow for auto deployment
+screenshots/  Project screenshots
 ```
 
 ## Infrastructure Setup
@@ -42,3 +43,25 @@ terraform init
 terraform plan
 terraform apply
 ```
+
+## Screenshots
+
+### Website
+
+![Home Page](screenshots/home.png)
+
+### Login with Amazon Cognito
+
+![Login Page](screenshots/login.png)
+
+### CI/CD with GitHub Actions
+
+![GitHub Actions](screenshots/actions.png)
+
+### Amazon Cognito User Pool
+
+![Cognito](screenshots/cognito.png)
+
+### Amazon S3 Bucket
+
+![S3 Bucket](screenshots/S3.png)
