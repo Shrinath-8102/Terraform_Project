@@ -18,6 +18,17 @@ A grocery store website deployed on AWS using Terraform, with user login powered
 - **CI/CD:** GitHub Actions
 - **Frontend:** HTML, CSS, JavaScript
 
+## Why I Built This
+
+I built Shraddha Mart to practice deploying a real website on AWS
+instead of just running it on my laptop. I wanted to learn how
+login works in a real app, so I used Amazon Cognito instead of
+making my own login system.
+
+The hardest part was setting up Cognito properly and making
+GitHub Actions deploy to S3 automatically. Now whenever I push
+code, the live website updates on its own.
+
 ## How Deployment Works
 
 1. Code is pushed to the `master` branch on GitHub
