@@ -2,7 +2,7 @@
 
 A grocery store website deployed on AWS using Terraform, with user login powered by Amazon Cognito and automated deployment using GitHub Actions.
 
-**Live Demo:** http://shraddha-mart-website-98765.s3-website-us-east-1.amazonaws.com
+
 
 ## Features
 
